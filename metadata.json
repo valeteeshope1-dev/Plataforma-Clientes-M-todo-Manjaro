@@ -1,0 +1,7 @@
+{
+  "name": "Portal de Downloads - Método Manjaro",
+  "description": "Central de armazenamento e entrega de downloads do Método Manjaro para clientes com acesso via link de e-mail e painel do produtor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+
