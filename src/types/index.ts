@@ -17,9 +17,14 @@ export interface MaterialItem {
   pagesOrDuration: string;
   description: string;
   downloadUrl?: string; // External URL or direct file download
+  imageUrl?: string; // High-res 3D cover image URL
   coverGradient: string;
   iconName: string;
   badge?: string;
+  badgeLabel?: string;
+  accentColor?: 'emerald' | 'amber' | 'blue' | 'purple' | 'rose' | 'teal';
+  sloganBanner?: string;
+  cardHighlights?: string[];
   isBonus?: boolean;
   isLocked?: boolean;
   minProgress?: number; // % needed to unlock if locked

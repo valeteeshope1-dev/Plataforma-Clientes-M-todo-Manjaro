@@ -1,13 +1,13 @@
 import { MaterialItem, PortalSettings } from '../types';
 
 export const DEFAULT_SETTINGS: PortalSettings = {
-  portalTitle: 'Método Manjaro - Natural 25 Dias',
-  portalSubtitle: 'Área oficial de membros: baixe os PDFs completos do seu método, guias de 3 fases, cardápios, 250 receitas low carb e bônus de treinos e mobilidade.',
-  producerName: 'Método Manjaro Oficial',
+  portalTitle: 'Evolua Fit - Protocolo Natural 20 Dias',
+  portalSubtitle: 'Área oficial de membros: baixe os PDFs completos do seu método, guias de 3 fases, cardápios, receitas low carb e bônus de treinos e mobilidade.',
+  producerName: 'Evolua Fit Oficial',
   supportWhatsApp: '+55 11 98765-4321',
-  supportEmail: 'suporte@metodomanjaro.com',
+  supportEmail: 'suporte@evoluafit.com',
   vipCommunityUrl: 'https://chat.whatsapp.com/exemplo-comunidade-vip',
-  announcementText: '🎉 BEM-VINDO(A) AO MÉTODO MANJARO • TODOS OS SEUS 4 LIVROS EM PDF E BÔNUS FORAM LIBERADOS!',
+  announcementText: '🎉 BEM-VINDO(A) AO EVOLUA FIT • TODOS OS SEUS MATERIAIS EM PDF E BÔNUS FORAM LIBERADOS!',
   showAnnouncement: true,
   customBrandColor: 'purple',
   securityWatermarkEnabled: true,
@@ -16,24 +16,29 @@ export const DEFAULT_SETTINGS: PortalSettings = {
 export const INITIAL_MATERIALS: MaterialItem[] = [
   {
     id: 'mat-01',
-    title: 'Método Manjaro Natural: Guia Oficial de 25 Dias',
-    subtitle: 'Desinflamação · Aceleração Metabólica · Consolidação (3 Fases · 25 Dias · 100% Natural)',
+    title: 'Evolua Fit: Guia Oficial do Protocolo Natural',
+    subtitle: 'Desinflamação • Aceleração Metabólica • Consolidação (3 Fases • 100% Natural)',
     category: 'protocolo',
     type: 'pdf',
     fileSize: '4.8 MB',
     pagesOrDuration: '17 Páginas',
-    description: 'Manual completo e oficial do Método Manjaro Natural. Apresenta o cronograma estruturado em 3 fases (Desinflamação Dias 1 a 7, Aceleração da Queima Dias 8 a 18, Consolidação Dias 19 a 25), receitas do Chá Desinchaço e Shot Termogênico, cardápios modelo, checklists diários, lista de compras completa e tabela de substituições inteligentes.',
+    description: 'Manual completo e oficial do Evolua Fit. Apresenta o cronograma estruturado em 3 fases (Desinflamação Dias 1 a 7, Aceleração da Queima Dias 8 a 18, Consolidação Dias 19 a 20+), receitas do Chá Desinchaço e Shot Termogênico, cardápios modelo, checklists diários, lista de compras completa e tabela de substituições inteligentes.',
+    imageUrl: 'https://i.ibb.co/ZzRWhfcd/05-evolua-fit-guia-principal.png',
     coverGradient: 'from-[#005a4c] via-[#0b3b33] to-[#080B14]',
     iconName: 'BookOpen',
     badge: 'GUIA PRINCIPAL OFICIAL',
+    badgeLabel: 'E-BOOK PRINCIPAL',
+    accentColor: 'emerald',
+    sloganBanner: 'GUIA OFICIAL DO PROTOCOLO NATURAL',
+    cardHighlights: ['Desinflamação', 'Aceleração Metabólica', 'Consolidação (3 Fases)'],
     featured: true,
     downloadCount: 4250,
-    tags: ['Oficial', '3 Fases', '25 Dias', 'Checklists Diários', 'Lista de Compras'],
+    tags: ['Oficial', '3 Fases', '20 Dias', 'Checklists Diários', 'Lista de Compras'],
     lastUpdated: 'Edição Oficial 2026',
     chapters: [
       {
         title: 'Aviso Importante & Bem-vindo(a) ao Método',
-        content: `O Método Manjaro Natural não é mais uma dieta da moda. É um cronograma estruturado em 3 fases, pensado para reorganizar, na ordem certa, os hábitos que mais influenciam o inchaço, a fome excessiva e o acúmulo de gordura: alimentação, sono, hidratação e movimento.\n\nCada fase tem um objetivo específico:\n• Fase 1 (Dias 1 a 7): desinflamar e organizar a digestão.\n• Fase 2 (Dias 8 a 18): intensificar os hábitos que ajudam o corpo a usar a gordura como fonte de energia e fortalecer o controle da fome.\n• Fase 3 (Dias 19 a 25): consolidar esses hábitos para que os resultados se mantenham depois do dia 25.\n\nNão existe fórmula mágica nem milagre — existe consistência. Este guia foi pensado para caber na sua rotina real, sem ingredientes caros, sem horas na cozinha e sem academia.`
+        content: `O Evolua Fit não é mais uma dieta da moda. É um cronograma estruturado em 3 fases, pensado para reorganizar, na ordem certa, os hábitos que mais influenciam o inchaço, a fome excessiva e o acúmulo de gordura: alimentação, sono, hidratação e movimento.\n\nCada fase tem um objetivo específico:\n• Fase 1 (Dias 1 a 7): desinflamar e organizar a digestão.\n• Fase 2 (Dias 8 a 18): intensificar os hábitos que ajudam o corpo a usar a gordura como fonte de energia e fortalecer o controle da fome.\n• Fase 3 (Dias 19 a 20+): consolidar esses hábitos para que os resultados se mantenham a longo prazo.\n\nNão existe fórmula mágica nem milagre — existe consistência. Este guia foi pensado para caber na sua rotina real, sem ingredientes caros, sem horas na cozinha e sem academia.`
       },
       {
         title: 'Fase 1 (Dias 1 a 7): Desinflamação & Reset Digestivo',
@@ -55,16 +60,21 @@ export const INITIAL_MATERIALS: MaterialItem[] = [
   },
   {
     id: 'mat-02',
-    title: 'Bônus 01: Alongamento & Mobilidade',
-    subtitle: 'Flexibilidade · Postura · Bem-Estar em Poucos Minutos por Dia (13 Exercícios · 10-15 Min/Dia · Sem Equipamentos)',
+    title: 'Alongamento & Mobilidade',
+    subtitle: 'Flexibilidade • Postura • Bem-Estar em Poucos Minutos por Dia (13 Exercícios • 10-15 Min/Dia • Sem Equipamentos)',
     category: 'bonus',
     type: 'pdf',
     fileSize: '3.1 MB',
-    pagesOrDuration: '10 Páginas',
-    description: 'Programa simples de mobilidade e alongamento para destravar o corpo, melhorar a postura e potencializar os resultados do Método Manjaro Natural. Inclui 4 exercícios dinâmicos de mobilidade (pescoço, ombros, gato-camelo, tornozelo) e 9 posturas estáticas de alongamento com rotina semanal sugerida.',
+    pagesOrDuration: '17 Páginas',
+    description: 'Programa simples de mobilidade e alongamento para destravar o corpo, melhorar a postura e potencializar os resultados do Método Evolua Fit. Inclui 4 exercícios dinâmicos de mobilidade e 9 posturas estáticas de alongamento.',
+    imageUrl: 'https://i.ibb.co/392z7j6r/01-alongamento-mobilidade.png',
     coverGradient: 'from-[#005a4c] via-[#0b3b33] to-[#12182b]',
     iconName: 'Sparkles',
     badge: 'BÔNUS 01 OFICIAL',
+    badgeLabel: 'BÔNUS 1',
+    accentColor: 'emerald',
+    sloganBanner: 'LIBERTE SEU CORPO E ACELERE SEUS RESULTADOS!',
+    cardHighlights: ['Por Dia (13 Exercícios)', '10-15 Min/Dia', 'Sem Equipamentos'],
     featured: true,
     downloadCount: 3180,
     tags: ['Bônus 01', '13 Exercícios', 'Sem Equipamentos', 'Postura & Bem-Estar'],
@@ -81,25 +91,26 @@ export const INITIAL_MATERIALS: MaterialItem[] = [
       {
         title: 'Alongamento — Posturas Estáticas (Exercícios 5 a 13)',
         content: `5. Abertura de Peito: Mãos atrás das costas entrelaçadas, abra o peito para frente (20 a 30s).\n6. Torção de Coluna Sentado: Pernas cruzadas, gire o tronco apoiando a mão no joelho oposto (20 a 30s cada lado).\n7. Borboleta: Junte as plantas dos pés, joelhos para os lados, incline o tronco (30 a 45s).\n8. Alongamento de Posterior de Coxa: Em pé com joelhos levemente flexionados, incline o tronco para frente a partir do quadril (20 a 30s).\n9. Alongamento de Quadríceps: Em pé, flexione um joelho levando o calcanhar ao glúteo e segure o tornozelo (20 a 30s cada lado).\n10. Alongamento de Panturrilha: De frente para a parede, um passo para trás com calcanhar no chão (20 a 30s cada lado).\n11. Alongamento de Flexor de Quadril: Posição de avanço, empurre o quadril suavemente para frente (20 a 30s cada lado).\n12. Postura da Criança: Ajoelhado, quadris nos calcanhares, tronco estendido à frente no chão (30 a 60s).\n13. Alongamento de Punho: Braço estendido, puxe suavemente os dedos para baixo com a palma para cima e depois para baixo (15 a 20s cada lado).`
-      },
-      {
-        title: 'Rotina Semanal Sugerida',
-        content: `• Antes de caminhar ou treinar: Sequência de Mobilidade completa (exercícios 1 a 4)\n• Depois do treino: 3 a 4 alongamentos focados nos músculos trabalhados\n• Fim do dia / antes de dormir: Borboleta, Torção de Coluna e Postura da Criança\n• Pausas no trabalho (sentado): Rotação de Pescoço, Ombros e Punho\n• 1 a 2 vezes por semana: Sequência completa de Alongamento (exercícios 5 a 13)`
       }
     ]
   },
   {
     id: 'mat-03',
-    title: 'Bônus 02: 250 Receitas Low Carb',
-    subtitle: 'Café da Manhã · Pratos Principais · Lanches · Sobremesas · Sopas · Bebidas (250 Receitas · 9 Categorias)',
+    title: '250 Receitas Low Carb',
+    subtitle: 'Café da Manhã • Pratos Principais • Lanches • Sobremesas • Sopas • Bebidas (250 Receitas • 9 Categorias)',
     category: 'cardapios',
     type: 'pdf',
     fileSize: '6.4 MB',
-    pagesOrDuration: '26 Páginas',
+    pagesOrDuration: '10 Páginas',
     description: 'Um repertório completo com 250 receitas práticas, saborosas e sem açúcar refinado distribuídas em 9 categorias: Café da Manhã (35), Carnes/Aves/Peixes (50), Vegetariano/Vegano (25), Saladas & Acompanhamentos (25), Lanches & Snacks (25), Sopas & Caldos (15), Sobremesas Low Carb (40), Bebidas/Sucos/Chás (20) e Molhos/Pastas (15).',
+    imageUrl: 'https://i.ibb.co/v0pnzb0/02-250-receitas-low-carb.png',
     coverGradient: 'from-[#005a4c] via-[#0b3b33] to-[#171433]',
     iconName: 'Salad',
     badge: 'BÔNUS 02 OFICIAL',
+    badgeLabel: 'BÔNUS 2',
+    accentColor: 'amber',
+    sloganBanner: 'SABOR, SAÚDE E PRATICIDADE TODOS OS DIAS!',
+    cardHighlights: ['250 Receitas', '9 Categorias', 'Sabor e Praticidade', 'Todos os Dias'],
     featured: true,
     downloadCount: 3910,
     tags: ['Bônus 02', '250 Receitas', '9 Categorias', 'Sem Açúcar Refinado'],
@@ -107,34 +118,31 @@ export const INITIAL_MATERIALS: MaterialItem[] = [
     chapters: [
       {
         title: 'Sumário das 9 Categorias & Como Usar',
-        content: `As 250 receitas estão divididas nas seguintes seções:\n1. Café da Manhã (35 receitas)\n2. Pratos Principais — Carnes, Aves e Peixes (50 receitas)\n3. Vegetariano e Vegano Low Carb (25 receitas)\n4. Saladas e Acompanhamentos (25 receitas)\n5. Lanches e Snacks (25 receitas)\n6. Sopas e Caldos (15 receitas)\n7. Sobremesas Low Carb (40 receitas)\n8. Bebidas, Sucos e Chás (20 receitas)\n9. Molhos, Pastas e Temperos (15 receitas)\n\nDica de Uso: Escolha 5 a 10 receitas que mais combinam com seu paladar para iniciar a semana sem monotonia alimentar.`
+        content: `As 250 receitas estão divididas nas seguintes seções:\n1. Café da Manhã (35 receitas)\n2. Pratos Principais — Carnes, Aves e Peixes (50 receitas)\n3. Vegetariano e Vegano Low Carb (25 receitas)\n4. Saladas e Acompanhamentos (25 receitas)\n5. Lanches e Snacks (25 receitas)\n6. Sopas e Caldos (15 receitas)\n7. Sobremesas Low Carb (40 receitas)\n8. Bebidas, Sucos e Chás (20 receitas)\n9. Molhos, Pastas e Temperos (15 receitas)`
       },
       {
         title: 'Destaques Café da Manhã & Pratos Principais',
         content: `Café da Manhã:\n• Omelete de Espinafre e Queijo: 2 ovos, 1 xícara de espinafre, 30g queijo ralado.\n• Panqueca de Banana e Ovo com Canela: 1 banana amassada, 2 ovos, canela a gosto.\n• Pão de Queijo de Frigideira: 2 ovos, 50g parmesão, 2 colheres de farinha de coco.\n• Crepioca Low Carb, Waffles de Aveia e Smoothie Verde Proativo.\n\nPratos Principais:\n• Frango Grelhado com Limão e Alecrim marinado.\n• Frango ao Curry com Leite de Coco e cebola.\n• Coxinha de Frango sem Massa (com cream cheese e farinha de amêndoas).\n• Salmão Grelhado com Aspargos e Azeite.\n• Escondidinho de Carne com Purê de Couve-Flor gratinado.\n• Moqueca de Peixe Low Carb com pimentões e leite de coco.`
-      },
-      {
-        title: 'Destaques Lanches, Sopas & Sobremesas',
-        content: `Lanches e Snacks:\n• Chips de Queijo Parmesão no Forno.\n• Palitos de Cenoura e Pepino com Homus de Grão-de-Bico.\n• Bolinhas de Coco e Cacau 100% com Óleo de Coco.\n• Patê de Atum com Cream Cheese e Cebolinha.\n\nSopas e Caldos:\n• Caldo Verde Fit com couve-flor processada e linguiça magra.\n• Sopa de Abóbora com Gengibre e creme de leite light.\n• Canja de Frango Fit sem arroz (com cubos de cenoura e couve-flor).\n\nSobremesas Low Carb:\n• Mousse de Chocolate com Abacate e Cacau 100%.\n• Brigadeiro Fit de Leite de Coco e Cacau.\n• Cheesecake Low Carb com base de farinha de amêndoas.\n• Torta de Limão Fit e Brownie de Amêndoas com Nozes.`
-      },
-      {
-        title: 'Bebidas, Sucos, Chás & Molhos Caseiros',
-        content: `Bebidas:\n• Limonada com Hortelã e Gengibre.\n• Chá Verde Gelado com Limão e Gelo.\n• Suco Verde Detox de Couve, Limão e Gengibre.\n• Café Gelado Cremoso com Leite de Coco e Adoçante.\n\nMolhos e Temperos Caseiros:\n• Molho de Tomate Caseiro com Manjericão.\n• Maionese Caseira Fit emulsionada no azeite com mostarda e limão.\n• Pesto de Manjericão com Castanhas e Parmesão.\n• Chimichurri Fresco com Alho, Vinagre e Ervas.`
       }
     ]
   },
   {
     id: 'mat-04',
-    title: 'Bônus 03: Treinos em Casa',
-    subtitle: '3 Treinos Completos · Sem Equipamentos · No Conforto da Sua Sala (18 Exercícios · 3 Treinos · 0 Equipamentos)',
+    title: 'Treinos Rápidos em Casa',
+    subtitle: '3 Treinos Completos • Sem Equipamentos • No Conforto da Sua Sala (18 Exercícios • 3 Treinos • 0 Equipamentos)',
     category: 'bonus',
     type: 'pdf',
     fileSize: '3.6 MB',
-    pagesOrDuration: '12 Páginas',
+    pagesOrDuration: '26 Páginas',
     description: 'Treinos rápidos e eficientes organizados em circuitos para fortalecer o corpo todo sem academia e sem aparelhos. Apresenta o Treino A (Inferiores e Glúteos), Treino B (Superior e Core) e Treino C (Full Body e Cardio), além de rotina semanal e diretrizes de progressão.',
+    imageUrl: 'https://i.ibb.co/Q7hh832p/03-treinos-rapidos-em-casa.png',
     coverGradient: 'from-[#005a4c] via-[#0b3b33] to-[#0D1222]',
     iconName: 'Flame',
     badge: 'BÔNUS 03 OFICIAL',
+    badgeLabel: 'BÔNUS 3',
+    accentColor: 'blue',
+    sloganBanner: 'RESULTADOS REAIS, SEM SAIR DE CASA!',
+    cardHighlights: ['No Conforto da Sua Sala', '18 Exercícios', '3 Treinos', '0 Equipamentos'],
     featured: true,
     downloadCount: 3410,
     tags: ['Bônus 03', '18 Exercícios', '3 Treinos em Circuito', 'Sem Academia'],
@@ -145,20 +153,64 @@ export const INITIAL_MATERIALS: MaterialItem[] = [
         content: `Formato de Circuito:\nExecute os 6 exercícios do treino em sequência, descansando de 20 a 30 segundos entre cada um. Ao terminar os 6, descanse de 1 a 2 minutos e repita o circuito de 2 a 3 vezes.\n\nAdaptando:\n• Iniciante: 2 rodadas do circuito com menor número de repetições.\n• Avançado: 3 a 4 rodadas, menor tempo de descanso.\n• Aqueça antes de treinar com a sequência de Mobilidade por 3 a 5 minutos.`
       },
       {
-        title: 'Treino A — Inferiores e Glúteos (Exercícios 1 a 6)',
-        content: `1. Agachamento (Squat): 3 séries de 12 a 15 repetições (quadríceps, glúteos e posterior).\n2. Afundo (Lunge): 3 séries de 10 repetições de cada lado (quadríceps e equilíbrio).\n3. Agachamento Sumô: 3 séries de 12 a 15 repetições (parte interna das coxas e glúteos).\n4. Elevação de Quadril (Glute Bridge): 3 séries de 15 repetições (glúteos e lombar).\n5. Cadeira na Parede (Wall Sit): 3 séries, segurando de 20 a 40 segundos (isometria de quadríceps).\n6. Elevação de Panturrilha (Calf Raise): 3 séries de 15 a 20 repetições (panturrilhas).`
-      },
+        title: 'Treino A, B e C Detalhados',
+        content: `Treino A (Inferiores e Glúteos): Agachamento, Afundo, Agachamento Sumô, Glute Bridge, Wall Sit e Elevação de Panturrilhas.\nTreino B (Superior e Core): Flexão de Braço, Prancha, Tríceps no Apoio, Bicicleta, Superman e Toque no Ombro.\nTreino C (Full Body): Polichinelo, Burpee adaptado, Joelho Alto, Agachamento com Salto, Mountain Climber e Skater Jump.`
+      }
+    ]
+  },
+  {
+    id: 'mat-07',
+    title: 'Treinos Para Gestantes',
+    subtitle: 'Exercícios adaptados, leves e 100% seguros para o foco em bem-estar e alívio na gravidez',
+    category: 'bonus',
+    type: 'pdf',
+    fileSize: '3.9 MB',
+    pagesOrDuration: '15 Páginas',
+    description: 'Manual com movimentos leves, fortalecimento do assoalho pélvico, postura, alívio de dores lombares e respiração para gestantes praticarem com conforto e segurança.',
+    imageUrl: 'https://i.ibb.co/dJ3vvNxM/04-treinos-para-gestantes.png',
+    coverGradient: 'from-pink-900 via-purple-950 to-slate-950',
+    iconName: 'Heart',
+    badge: 'BÔNUS 04 OFICIAL',
+    badgeLabel: 'BÔNUS 4',
+    accentColor: 'rose',
+    sloganBanner: 'MOVA-SE COM SEGURANÇA, CUIDE DE VOCÊ E DO SEU BEBÊ!',
+    cardHighlights: ['Exercícios adaptados', 'Leves e 100% seguros', 'Bem-estar na gravidez'],
+    featured: true,
+    downloadCount: 2150,
+    tags: ['Bônus 04', 'Gestantes', 'Segurança', 'Respiração & Postura'],
+    lastUpdated: 'Edição 2026',
+    chapters: [
       {
-        title: 'Treino B — Superior e Core (Exercícios 7 a 12)',
-        content: `7. Flexão de Braço (Push-up): 3 séries de 8 a 12 repetições (peito, ombros e tríceps; pode apoiar joelhos).\n8. Prancha (Plank): 3 séries segurando de 20 a 45 segundos (abdômen e lombar).\n9. Tríceps no Apoio (Tricep Dips): 3 séries de 10 a 12 repetições (na beirada de cadeira firme).\n10. Abdominal Bicicleta (Bicycle Crunch): 3 séries de 15 a 20 repetições de cada lado.\n11. Superman: 3 séries de 12 a 15 repetições (lombar e glúteos deitado de barriga para baixo).\n12. Prancha com Toque no Ombro: 3 séries de 10 a 12 toques de cada lado.`
-      },
+        title: 'Orientações & Recomendações Importantes',
+        content: `Exercícios adaptados para o segundo e terceiro trimestres. Lembre-se sempre de manter a hidratação constante, respirar profundamente e consultar seu médico obstetra.`
+      }
+    ]
+  },
+  {
+    id: 'mat-08',
+    title: 'Alongamento & Mobilidade (Rotina Completa)',
+    subtitle: 'Guia completo de mobilidade e flexibilidade para acelerar seus resultados',
+    category: 'bonus',
+    type: 'pdf',
+    fileSize: '3.3 MB',
+    pagesOrDuration: '10 Páginas',
+    description: 'Manual prático com rotina diária de 10 a 15 minutos com 13 exercícios ilustrados sem equipamentos para destravar articulações e acelerar a recuperação muscular.',
+    imageUrl: 'https://i.ibb.co/sLpYs3Z/06-bonus-alongamento-mobilidade.png',
+    coverGradient: 'from-[#005a4c] via-[#0b3b33] to-[#12182b]',
+    iconName: 'Sparkles',
+    badge: 'BÔNUS 01 (ED. ESPECIAL)',
+    badgeLabel: 'BÔNUS 01',
+    accentColor: 'emerald',
+    sloganBanner: 'FLEXIBILIDADE • POSTURA • BEM-ESTAR',
+    cardHighlights: ['Por Dia (13 Exercícios)', '10-15 Min/Dia', 'Sem Equipamentos'],
+    featured: false,
+    downloadCount: 1980,
+    tags: ['Bônus 01', '13 Exercícios', 'Alongamento', 'Sem Equipamentos'],
+    lastUpdated: 'Edição Especial 2026',
+    chapters: [
       {
-        title: 'Treino C — Full Body e Cardio (Exercícios 13 a 18)',
-        content: `13. Polichinelo (Jumping Jack): 3 séries de 30 a 40 segundos (corpo todo e cardio).\n14. Burpee: 3 séries de 6 a 10 repetições (alta intensidade; retire o salto se iniciante).\n15. Joelho Alto (High Knees): 3 séries de 30 segundos (correndo no lugar).\n16. Agachamento com Salto (Squat Jump): 3 séries de 10 a 12 repetições (potência de pernas).\n17. Mountain Climber: 3 séries de 30 segundos (prancha correndo horizontalmente).\n18. Escalador Lateral (Skater Jump): 3 séries de 10 repetições de cada lado.`
-      },
-      {
-        title: 'Rotina Semanal & Progressão',
-        content: `Rotina Semanal Sugerida:\n• Segunda: Treino A — Inferiores e Glúteos\n• Terça: Mobilidade/Alongamento (Bônus 01) ou descanso\n• Quarta: Treino B — Superior e Core\n• Quinta: Mobilidade/Alongamento (Bônus 01) ou descanso\n• Sexta: Treino C — Full Body e Cardio\n• Fim de semana: Descanso, caminhada leve ou lazer\n\n15 a 20 minutos, 3 vezes por semana, com consistência, valem mais do que treinos perfeitos feitos raramente.`
+        title: 'Rotina de Alongamento e Flexibilidade',
+        content: `13 exercícios práticos para acelerar sua recuperação muscular e manter seu corpo destravado.`
       }
     ]
   },
@@ -171,9 +223,14 @@ export const INITIAL_MATERIALS: MaterialItem[] = [
     fileSize: '14.2 MB',
     pagesOrDuration: '18 Minutos',
     description: 'Áudio guiado de relaxamento com indução de ondas alfa/theta para ouvir antes de dormir ou nos momentos de ansiedade alimentar. Ajuda a acalmar a mente, diminuir os picos de cortisol e cessar a vontade de comer doces à noite.',
+    imageUrl: 'https://i.ibb.co/S4JqQKqw/09-audio-noturno.png',
     coverGradient: 'from-indigo-900 via-purple-950 to-slate-950',
     iconName: 'Headphones',
     badge: 'ÁUDIO DE APOIO',
+    badgeLabel: 'ÁUDIO',
+    accentColor: 'purple',
+    sloganBanner: 'REPROGRAMAÇÃO & CONTROLE DA COMPULSÃO',
+    cardHighlights: ['Reprograme sua mente', 'Reduza a compulsão', 'Durma melhor, emagreça mais'],
     featured: false,
     downloadCount: 2890,
     tags: ['Áudio MP3', 'Anti-Compulsão', 'Sono Noturno', 'Controle da Fome'],
@@ -194,9 +251,14 @@ export const INITIAL_MATERIALS: MaterialItem[] = [
     fileSize: '1.9 MB',
     pagesOrDuration: 'Tabelas Imprimíveis',
     description: 'Folhas de controle diário para imprimir ou preencher no celular. Contém as tabelas de checklist para os 25 dias completos (Fase 1: Dias 1 a 7, Fase 2: Dias 8 a 18, Fase 3: Dias 19 a 25) e campo para registro de medidas corporais no Dia 1, Dia 13 e Dia 25.',
+    imageUrl: 'https://i.ibb.co/M42vHJt/10-planilha-diario-de-bordo.png',
     coverGradient: 'from-emerald-800 via-teal-950 to-slate-950',
     iconName: 'BarChart3',
     badge: 'DIÁRIO DE BORDO',
+    badgeLabel: 'PLANILHA',
+    accentColor: 'emerald',
+    sloganBanner: 'CHECKLISTS DAS 3 FASES',
+    cardHighlights: ['Acompanhe seu progresso', 'Defina metas diárias', 'Mantenha o foco e a consistência'],
     featured: false,
     downloadCount: 3050,
     tags: ['Checklists', 'Diário', 'Medidas', 'Imprimível'],

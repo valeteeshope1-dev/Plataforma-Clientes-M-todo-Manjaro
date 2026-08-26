@@ -2,12 +2,14 @@ import { MaterialItem, PortalSettings, ClientAccess, DownloadLog } from '../type
 import { INITIAL_MATERIALS, DEFAULT_SETTINGS } from '../data/defaultMaterials';
 
 const STORAGE_KEYS = {
-  MATERIALS: 'metodo_manjaro_materials_v4',
-  SETTINGS: 'metodo_manjaro_settings_v4',
-  CLIENTS: 'metodo_manjaro_clients_v4',
-  LOGS: 'metodo_manjaro_download_logs_v4',
-  CURRENT_USER: 'metodo_manjaro_current_user_v4',
-  DOWNLOADED_ITEMS: 'metodo_manjaro_downloaded_items_v4',
+  MATERIALS: 'evoluafit_materials_v3',
+  SETTINGS: 'evoluafit_settings_v1',
+  CLIENTS: 'evoluafit_clients_v1',
+  LOGS: 'evoluafit_download_logs_v1',
+  CURRENT_USER: 'evoluafit_current_user_v1',
+  DOWNLOADED_ITEMS: 'evoluafit_downloaded_items_v1',
+  COMPLETED_DAYS: 'evoluafit_completed_days_v1',
+  CURRENT_DAY: 'evoluafit_current_day_v1',
 };
 
 // Initial default members for portal testing
@@ -15,8 +17,8 @@ const DEFAULT_CLIENTS: ClientAccess[] = [
   {
     id: 'cli-01',
     name: 'Membro VIP',
-    email: 'membro@metodomanjaro.com',
-    token: 'MANJ-VIP-8891',
+    email: 'membro@evoluafit.com',
+    token: 'EVO-VIP-8891',
     createdAt: new Date().toISOString(),
     lastAccessAt: new Date().toISOString(),
     downloadsCount: 3,
@@ -28,7 +30,7 @@ const DEFAULT_CLIENTS: ClientAccess[] = [
     id: 'cli-02',
     name: 'Mariana Silva',
     email: 'mariana.silva@exemplo.com',
-    token: 'MANJ-MARI-4421',
+    token: 'EVO-MARI-4421',
     createdAt: new Date(Date.now() - 86400000 * 2).toISOString(),
     lastAccessAt: new Date(Date.now() - 3600000 * 4).toISOString(),
     downloadsCount: 5,
@@ -40,7 +42,7 @@ const DEFAULT_CLIENTS: ClientAccess[] = [
     id: 'cli-03',
     name: 'Carlos Eduardo',
     email: 'carlos.edu@exemplo.com',
-    token: 'MANJ-CARL-9912',
+    token: 'EVO-CARL-9912',
     createdAt: new Date(Date.now() - 86400000 * 5).toISOString(),
     lastAccessAt: new Date(Date.now() - 86400000).toISOString(),
     downloadsCount: 2,
@@ -54,7 +56,30 @@ export function getStoredMaterials(): MaterialItem[] {
   try {
     const raw = localStorage.getItem(STORAGE_KEYS.MATERIALS);
     if (raw) {
-      return JSON.parse(raw);
+      const parsed: MaterialItem[] = JSON.parse(raw);
+      const initialMap = new Map(INITIAL_MATERIALS.map(m => [m.id, m]));
+      const existingIds = new Set(parsed.map(m => m.id));
+
+      const updated = parsed.map(item => {
+        const defaultItem = initialMap.get(item.id);
+        if (defaultItem) {
+          return {
+            ...item,
+            imageUrl: defaultItem.imageUrl || item.imageUrl,
+            coverGradient: item.coverGradient || defaultItem.coverGradient
+          };
+        }
+        return item;
+      });
+
+      // Add any new initial materials that are not in stored state
+      for (const item of INITIAL_MATERIALS) {
+        if (!existingIds.has(item.id)) {
+          updated.push(item);
+        }
+      }
+
+      return updated;
     }
   } catch (e) {
     console.error('Error loading materials from storage:', e);
@@ -189,4 +214,46 @@ export function generateClientToken(email: string): string {
   const clean = email.replace(/[^a-zA-Z0-9]/g, '').slice(0, 4).toUpperCase();
   const rand = Math.floor(1000 + Math.random() * 9000);
   return `MANJ-${clean || 'USER'}-${rand}`;
+}
+
+export function getStoredCompletedDays(): number[] {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.COMPLETED_DAYS);
+    if (raw) {
+      return JSON.parse(raw);
+    }
+  } catch (e) {
+    console.error('Error reading completed days:', e);
+  }
+  // Default first 7 days completed for a great onboarding experience
+  return [1, 2, 3, 4, 5, 6, 7];
+}
+
+export function saveStoredCompletedDays(days: number[]): void {
+  try {
+    localStorage.setItem(STORAGE_KEYS.COMPLETED_DAYS, JSON.stringify(days));
+  } catch (e) {
+    console.error('Error saving completed days:', e);
+  }
+}
+
+export function getStoredCurrentDay(): number {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.CURRENT_DAY);
+    if (raw) {
+      const num = parseInt(raw, 10);
+      if (!isNaN(num) && num >= 1 && num <= 25) return num;
+    }
+  } catch (e) {
+    console.error('Error reading current day:', e);
+  }
+  return 8; // Default Day 8
+}
+
+export function saveStoredCurrentDay(day: number): void {
+  try {
+    localStorage.setItem(STORAGE_KEYS.CURRENT_DAY, day.toString());
+  } catch (e) {
+    console.error('Error saving current day:', e);
+  }
 }

@@ -22,11 +22,11 @@ export const EmailTemplatesModal: React.FC<EmailTemplatesModalProps> = ({
     setTimeout(() => setCopiedKey(null), 2000);
   };
 
-  const emailSubject = `🎉 [LIBERADO] Seus Materiais e Bônus Oficiais do Método Manjaro 25 Dias!`;
+  const emailSubject = `🎉 [LIBERADO] Seus Materiais e Bônus Oficiais do Evolua Fit!`;
   
   const emailBodyText = `Olá, {{nome}}!
 
-Parabéns pela sua decisão! Seu acesso aos materiais oficiais do Método Manjaro Natural 25 Dias já está liberado.
+Parabéns pela sua decisão! Seu acesso aos materiais oficiais do Evolua Fit já está liberado.
 
 Você pode baixar agora mesmo os e-books, cardápios anti-inflamatórios, receitas de shots e todos os seus super bônus no link exclusivo abaixo:
 
@@ -34,8 +34,8 @@ Você pode baixar agora mesmo os e-books, cardápios anti-inflamatórios, receit
 ${appUrl}/?email={{email}}&name={{nome}}
 
 O que você encontrará na sua área de membros:
-✅ Guia Oficial: O Protocolo Manjaro Natural 25 Dias
-✅ Cardápio Anti-Inflamatório & Saciedade 21 Dias
+✅ Guia Oficial: Protocolo Evolua Fit
+✅ Cardápio Anti-Inflamatório & Saciedade
 ✅ Guia Secreto dos Shots Matinais & Bebidas Sacietógenas
 ✅ Planilha & Diário de Bordo de Medidas e Hábitos
 ✅ Áudio de Reprogramação Mental Anti-Compulsão
@@ -47,9 +47,9 @@ Seu link de acesso é vitalício. Salve esse e-mail nos seus favoritos para cons
 Qualquer dúvida, nossa equipe de suporte está à sua disposição.
 
 Com carinho,
-Equipe Método Manjaro 25 Dias`;
+Equipe Evolua Fit`;
 
-  const whatsappMessage = `Olá, {{nome}}! Seja muito bem-vindo(a) ao *Método Manjaro Natural 25 Dias*! 🔥
+  const whatsappMessage = `Olá, {{nome}}! Seja muito bem-vindo(a) ao *Evolua Fit*! 🔥
 
 Seus e-books, cardápios e super bônus já foram liberados na sua Central de Membros.
 

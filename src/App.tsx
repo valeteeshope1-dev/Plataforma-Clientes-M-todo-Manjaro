@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect } from 'react';
 import confetti from 'canvas-confetti';
 import { 
   Sparkles, 
@@ -11,14 +11,9 @@ import {
   Download, 
   CheckCircle2, 
   Flame, 
-  Heart, 
-  HelpCircle,
-  ExternalLink,
-  MessageCircle,
-  Leaf,
-  Lock,
-  Zap,
-  ArrowRight
+  Leaf, 
+  BookOpen, 
+  HelpCircle 
 } from 'lucide-react';
 
 import { MaterialItem, MaterialCategory, PortalSettings, ClientAccess, DownloadLog } from './types';
@@ -32,20 +27,27 @@ import {
   getStoredLogs, 
   recordDownloadLog,
   getClientDownloadedItems,
-  saveClientDownloadedItem
+  saveClientDownloadedItem,
+  getStoredCompletedDays,
+  saveStoredCompletedDays,
+  getStoredCurrentDay,
+  saveStoredCurrentDay
 } from './utils/storage';
 import { generateMaterialPDF } from './utils/pdfGenerator';
 
-import { Header } from './components/Header';
-import { BannerHero } from './components/BannerHero';
-import { MaterialCard } from './components/MaterialCard';
+import { DarkSidebar } from './components/DarkSidebar';
+import { DarkHeader } from './components/DarkHeader';
+import { GoalTrackCarousel } from './components/GoalTrackCarousel';
+import { ProgressWaveChart } from './components/ProgressWaveChart';
+import { MethodDashboardWidgets } from './components/MethodDashboardWidgets';
+import { DarkMaterialsSection } from './components/DarkMaterialsSection';
+import { ScheduleModal } from './components/ScheduleModal';
 import { MaterialModal } from './components/MaterialModal';
 import { ProteinCalculatorModal } from './components/ProteinCalculatorModal';
 import { CertificateModal } from './components/CertificateModal';
 import { AdminPanel } from './components/AdminPanel';
 import { LoginModal } from './components/LoginModal';
 import { EmailTemplatesModal } from './components/EmailTemplatesModal';
-import { PainPointsSection } from './components/PainPointsSection';
 
 export default function App() {
   // State
@@ -59,6 +61,9 @@ export default function App() {
   const [userName, setUserName] = useState<string | null>(null);
   const [isAdmin, setIsAdmin] = useState<boolean>(false);
   const [downloadedItems, setDownloadedItems] = useState<string[]>([]);
+  const [completedDays, setCompletedDays] = useState<number[]>(getStoredCompletedDays());
+  const [currentDay, setCurrentDay] = useState<number>(getStoredCurrentDay()); // Default to saved Day or Day 8
+  const [activeTab, setActiveTab] = useState<string>('dashboard');
 
   // Filter & Search State
   const [selectedCategory, setSelectedCategory] = useState<MaterialCategory>('todos');
@@ -71,6 +76,7 @@ export default function App() {
   const [isCalculatorOpen, setIsCalculatorOpen] = useState<boolean>(false);
   const [isCertificateOpen, setIsCertificateOpen] = useState<boolean>(false);
   const [isEmailTemplatesOpen, setIsEmailTemplatesOpen] = useState<boolean>(false);
+  const [isScheduleOpen, setIsScheduleOpen] = useState<boolean>(false);
 
   // Initialize Data & URL Query Parameters
   useEffect(() => {
@@ -97,9 +103,8 @@ export default function App() {
         setUserEmail(emailParam);
         if (nameParam) setUserName(nameParam);
       } else {
-        // Default initial state for student portal
-        setUserEmail('membro@metodomanjaro.com');
-        setUserName('Membro VIP');
+        setUserEmail('aluna@evoluafit.com');
+        setUserName('Aluna VIP');
       }
 
       if (adminParam === 'true' || adminParam === '1') {
@@ -108,41 +113,6 @@ export default function App() {
     }
   }, []);
 
-  // Filter materials based on search and category
-  const filteredMaterials = useMemo(() => {
-    return materials.filter(item => {
-      const matchesCategory = selectedCategory === 'todos' || item.category === selectedCategory;
-      const matchesSearch = !searchTerm.trim() || 
-        item.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        item.subtitle.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        item.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        item.tags.some(t => t.toLowerCase().includes(searchTerm.toLowerCase()));
-
-      return matchesCategory && matchesSearch;
-    });
-  }, [materials, selectedCategory, searchTerm]);
-
-  // Category counts
-  const categoryCounts = useMemo(() => {
-    const counts: Record<MaterialCategory, number> = {
-      todos: materials.length,
-      protocolo: 0,
-      cardapios: 0,
-      shots: 0,
-      planilhas: 0,
-      audios: 0,
-      bonus: 0
-    };
-
-    materials.forEach(m => {
-      if (counts[m.category] !== undefined) {
-        counts[m.category] += 1;
-      }
-    });
-
-    return counts;
-  }, [materials]);
-
   // Download Trigger Handler
   const handleDownload = (material: MaterialItem) => {
     // 1. Confetti effect
@@ -150,7 +120,7 @@ export default function App() {
       particleCount: 85,
       spread: 75,
       origin: { y: 0.75 },
-      colors: ['#A855F7', '#9333EA', '#FACC15', '#EA580C', '#10B981']
+      colors: ['#25e69e', '#12c481', '#06b6d4', '#f59e0b', '#ffffff']
     });
 
     // 2. Mark item as downloaded
@@ -159,8 +129,8 @@ export default function App() {
 
     // 3. Record log
     recordDownloadLog(
-      userEmail || 'aluno@metodomanjaro.com',
-      userName || 'Aluno VIP',
+      userEmail || 'aluna@evoluafit.com',
+      userName || 'Aluna VIP',
       material.id,
       material.title
     );
@@ -173,47 +143,84 @@ export default function App() {
     }
   };
 
-  // Download all official materials button handler
-  const handleDownloadPrimary = () => {
-    const primary = materials.find(m => m.category === 'protocolo') || materials[0];
-    if (primary) {
-      handleDownload(primary);
+  const handleOpenMaterialByCategory = (category: string) => {
+    const matched = materials.find(m => m.category === category);
+    if (matched) {
+      setActiveMaterial(matched);
+    } else {
+      setSelectedCategory(category as MaterialCategory);
+      setActiveTab('materiais');
     }
   };
 
-  const scrollToMaterials = () => {
-    const el = document.getElementById('materiais-section');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
+  const handleSelectTab = (tab: string) => {
+    if (tab === 'plan') {
+      setIsScheduleOpen(true);
+      return;
     }
+    if (tab === 'progress') {
+      setActiveTab('dashboard');
+      setTimeout(() => {
+        const el = document.getElementById('evolucao-section');
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 100);
+      return;
+    }
+    if (tab === 'community') {
+      if (settings.vipCommunityUrl) {
+        window.open(settings.vipCommunityUrl, '_blank');
+      } else {
+        alert('Comunidade exclusiva de alunas liberada.');
+      }
+      return;
+    }
+    setActiveTab(tab);
   };
 
-  // Login handler
   const handleLogin = (email: string, name?: string) => {
     setUserEmail(email);
     if (name) setUserName(name);
-    
-    const exists = clients.some(c => c.email.toLowerCase() === email.toLowerCase());
-    if (!exists) {
-      const newClient: ClientAccess = {
-        id: 'cli-' + Date.now(),
-        name: name || 'Aluno VIP',
-        email,
-        token: 'MANJ-' + Math.random().toString(36).substring(2, 7).toUpperCase(),
-        createdAt: new Date().toISOString(),
-        downloadsCount: 0,
-        downloadedItemIds: [],
-        status: 'active'
-      };
-      const updatedClients = [newClient, ...clients];
-      setClients(updatedClients);
-      saveStoredClients(updatedClients);
-    }
   };
 
   const handleLogout = () => {
     setUserEmail(null);
     setUserName(null);
+  };
+
+  const handleToggleDayCompletion = (day: number) => {
+    let updated: number[];
+    if (completedDays.includes(day)) {
+      updated = completedDays.filter(d => d !== day);
+    } else {
+      updated = [...completedDays, day].sort((a, b) => a - b);
+      confetti({
+        particleCount: 60,
+        spread: 65,
+        origin: { y: 0.7 },
+        colors: ['#25e69e', '#06b6d4', '#f59e0b', '#ffffff']
+      });
+    }
+    setCompletedDays(updated);
+    saveStoredCompletedDays(updated);
+  };
+
+  const handleSelectProtocolDay = (day: number) => {
+    setCurrentDay(day);
+    saveStoredCurrentDay(day);
+  };
+
+  const handlePrevDay = () => {
+    const next = Math.max(1, currentDay - 1);
+    setCurrentDay(next);
+    saveStoredCurrentDay(next);
+  };
+
+  const handleNextDay = () => {
+    const next = Math.min(25, currentDay + 1);
+    setCurrentDay(next);
+    saveStoredCurrentDay(next);
   };
 
   const handleSaveMaterials = (newMaterials: MaterialItem[]) => {
@@ -231,131 +238,133 @@ export default function App() {
     saveStoredSettings(newSettings);
   };
 
-  const handleTestLink = (email: string, name?: string) => {
-    setUserEmail(email);
-    if (name) setUserName(name);
-    setIsAdminOpen(false);
-  };
-
   return (
-    <div className="min-h-screen bg-[#080B14] text-slate-100 flex flex-col selection:bg-purple-600 selection:text-white font-sans antialiased">
+    <div className="min-h-screen bg-[#031510] text-slate-100 flex flex-col font-sans antialiased selection:bg-[#25e69e] selection:text-[#031d15]">
       
-      {/* Header with Exact Brand Palette */}
-      <Header
+      {/* Top Header matching "Evolua Fit" dark header with date/day switcher */}
+      <DarkHeader
         settings={settings}
-        userEmail={userEmail}
         userName={userName}
-        isAdmin={isAdmin}
-        downloadedCount={downloadedItems.length}
-        totalMaterials={materials.length}
+        userEmail={userEmail}
+        currentDay={currentDay}
+        onPrevDay={handlePrevDay}
+        onNextDay={handleNextDay}
+        onLogout={handleLogout}
         onOpenLogin={() => setIsLoginOpen(true)}
         onOpenAdmin={() => setIsAdminOpen(true)}
-        onOpenCalculator={() => setIsCalculatorOpen(true)}
-        onOpenCertificate={() => setIsCertificateOpen(true)}
-        onOpenEmailTemplates={() => setIsEmailTemplatesOpen(true)}
-        onLogout={handleLogout}
+        onSelectTab={handleSelectTab}
       />
 
-      {/* Main Content Area */}
-      <main className="flex-1 pb-16">
+      {/* Main Layout: Left Dark Nav Sidebar + Central Dashboard Content */}
+      <div className="flex-1 flex flex-row w-full">
         
-        {/* Banner Hero with Live Countdown, Promo & Search */}
-        <BannerHero
-          settings={settings}
-          userEmail={userEmail}
-          userName={userName}
-          searchTerm={searchTerm}
-          onSearchChange={setSearchTerm}
-          selectedCategory={selectedCategory}
-          onSelectCategory={setSelectedCategory}
-          categoryCounts={categoryCounts}
-          onDownloadAllPdf={handleDownloadPrimary}
-          onScrollToMaterials={scrollToMaterials}
+        {/* Left Dark Sidebar with Icons */}
+        <DarkSidebar
+          activeTab={activeTab}
+          onSelectTab={handleSelectTab}
+          totalMaterials={materials.length}
+          downloadedCount={downloadedItems.length}
         />
 
-        {/* Materials Grid Section */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-12">
+        {/* Central Dashboard & Materials Content */}
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 sm:space-y-8 overflow-y-auto max-w-[1550px]">
           
-          {/* Section Header */}
-          <div className="flex items-center justify-between pb-4 border-b border-purple-500/20 mb-6">
-            <div className="flex items-center gap-2">
-              <div className="w-2.5 h-2.5 rounded-full bg-purple-400 animate-pulse" />
-              <h2 className="text-lg sm:text-xl font-black text-white uppercase tracking-tight">
-                Acervo de Downloads Liberados
-              </h2>
-            </div>
+          {activeTab === 'materiais' ? (
+            /* Dedicated View: ONLY the Materials Library */
+            <div className="space-y-6 animate-fade-in">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#051c15] p-5 sm:p-6 rounded-3xl border border-[#0d3b2f] shadow-xl">
+                <div>
+                  <button
+                    onClick={() => setActiveTab('dashboard')}
+                    className="text-xs font-bold text-[#25e69e] hover:text-emerald-300 flex items-center gap-1.5 mb-2 transition-colors group"
+                  >
+                    <span className="group-hover:-translate-x-1 transition-transform">←</span>
+                    <span>Voltar ao Painel Principal</span>
+                  </button>
+                  <h1 className="text-xl sm:text-2xl font-black text-white tracking-tight">
+                    Central de Materiais & Downloads
+                  </h1>
+                  <p className="text-xs sm:text-sm text-emerald-300/80 font-medium">
+                    Acesse, leia e baixe seus guias oficiais, receitas, cardápios, planilhas e áudios do Método 20 Dias.
+                  </p>
+                </div>
 
-            <span className="text-xs text-purple-300 font-bold bg-purple-950/60 px-3 py-1 rounded-full border border-purple-500/30">
-              {downloadedItems.length} de {materials.length} salvos
-            </span>
-          </div>
+                <div className="flex items-center gap-2">
+                  <span className="px-3.5 py-1.5 rounded-xl bg-[#08291f] text-emerald-300 border border-[#10483a] text-xs font-bold">
+                    {materials.length} Materiais Disponíveis
+                  </span>
+                </div>
+              </div>
 
-          {/* Cards Grid */}
-          {filteredMaterials.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-              {filteredMaterials.map((material) => (
-                <MaterialCard
-                  key={material.id}
-                  material={material}
-                  isDownloaded={downloadedItems.includes(material.id)}
+              {/* Central Dedicated Section: Purchased Materials Hub */}
+              <div id="materiais-section">
+                <DarkMaterialsSection
+                  materials={materials}
+                  downloadedItems={downloadedItems}
+                  selectedCategory={selectedCategory}
+                  onSelectCategory={setSelectedCategory}
+                  searchTerm={searchTerm}
+                  onSearchChange={setSearchTerm}
                   onOpenReader={(mat) => setActiveMaterial(mat)}
                   onDownload={handleDownload}
                 />
-              ))}
+              </div>
             </div>
           ) : (
-            <div className="bg-[#0D1222] border border-purple-500/30 rounded-3xl p-12 text-center max-w-lg mx-auto space-y-4 shadow-xl">
-              <div className="w-16 h-16 rounded-2xl bg-[#141A2E] mx-auto flex items-center justify-center text-purple-400">
-                <HelpCircle className="w-8 h-8" />
+            /* Standard Dashboard View (Full Overview) */
+            <>
+              {/* Top Primary Block: GOAL / Build Muscles Horizontal Scroll Carousel */}
+              <GoalTrackCarousel
+                onOpenMaterialByCategory={handleOpenMaterialByCategory}
+                onOpenCalculator={() => setIsCalculatorOpen(true)}
+              />
+
+              {/* Evolution & Performance Chart Section */}
+              <div id="evolucao-section">
+                <ProgressWaveChart
+                  onOpenCalculator={() => setIsCalculatorOpen(true)}
+                />
               </div>
-              <h3 className="text-base font-bold text-white">Nenhum material encontrado</h3>
-              <p className="text-xs text-slate-400">
-                Não encontramos nenhum arquivo com o termo "{searchTerm}". Tente buscar por "cardápio", "shot", "receita" ou selecione "Todos os Materiais".
-              </p>
-              <button
-                onClick={() => { setSearchTerm(''); setSelectedCategory('todos'); }}
-                className="px-4 py-2 rounded-xl bg-purple-600 text-white font-bold text-xs shadow-md shadow-purple-600/30"
-              >
-                Limpar Filtros
-              </button>
-            </div>
+
+              {/* Central Dedicated Section: Purchased Materials Hub */}
+              <div id="materiais-section">
+                <DarkMaterialsSection
+                  materials={materials}
+                  downloadedItems={downloadedItems}
+                  selectedCategory={selectedCategory}
+                  onSelectCategory={setSelectedCategory}
+                  searchTerm={searchTerm}
+                  onSearchChange={setSearchTerm}
+                  onOpenReader={(mat) => setActiveMaterial(mat)}
+                  onDownload={handleDownload}
+                />
+              </div>
+
+              {/* 3 Bottom Widgets (Nutrition Checklist, Lifestyle Metrics, Goals & Habits) */}
+              <MethodDashboardWidgets
+                onOpenCalculator={() => setIsCalculatorOpen(true)}
+                onOpenShots={() => handleOpenMaterialByCategory('shots')}
+              />
+            </>
           )}
 
-        </section>
+        </main>
 
-        {/* Pain Points / 6 Obstacles Section from Landing Page */}
-        <PainPointsSection onExploreMaterials={scrollToMaterials} />
+      </div>
 
-      </main>
-
-      {/* Footer */}
-      <footer className="bg-[#05070E] border-t border-purple-500/20 text-slate-400 text-xs py-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-          
-          <div className="flex items-center gap-2">
-            <div className="w-6 h-6 rounded-full bg-emerald-500/20 border border-emerald-400 flex items-center justify-center">
-              <Leaf className="w-3.5 h-3.5 text-emerald-400" />
-            </div>
-            <span className="font-black text-white tracking-tight">MÉTODO MANJARO NATURAL 25 DIAS</span>
-            <span className="text-purple-300 font-semibold">• Central de Armazenamento e Entrega</span>
-          </div>
-
-          <div className="flex items-center gap-4 text-[11px]">
-            <button onClick={() => setIsAdminOpen(true)} className="hover:text-purple-300 font-semibold transition-colors">
-              Painel do Produtor
-            </button>
-            <span>•</span>
-            <button onClick={() => setIsEmailTemplatesOpen(true)} className="hover:text-purple-300 font-semibold transition-colors">
-              Modelos de E-mail
-            </button>
-            <span>•</span>
-            <span className="text-slate-500">© 2026 Todos os direitos reservados</span>
-          </div>
-
+      {/* Clean Bottom Footer */}
+      <footer className="bg-[#020e0a] border-t border-[#092b22] text-emerald-400/60 text-xs py-4 px-6">
+        <div className="max-w-[1550px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+          <span className="font-bold text-emerald-200">
+            EVOLUA FIT • Central Oficial do Aluno
+          </span>
+          <span className="text-[11px] text-emerald-400/50">
+            Acesso vitalício e ilimitado aos seus e-books e materiais.
+          </span>
         </div>
       </footer>
 
-      {/* Interactive In-App Reader / Audio Player Modal */}
+      {/* Modals */}
       <MaterialModal
         material={activeMaterial}
         userEmail={userEmail}
@@ -364,49 +373,59 @@ export default function App() {
         onDownload={handleDownload}
       />
 
-      {/* Protein & Metabolic Goal Calculator Modal */}
+      <ScheduleModal
+        isOpen={isScheduleOpen}
+        onClose={() => setIsScheduleOpen(false)}
+        onOpenMaterial={() => handleOpenMaterialByCategory('protocolo')}
+        currentDay={currentDay}
+        completedDays={completedDays}
+        onToggleDayCompletion={handleToggleDayCompletion}
+        onSelectDay={handleSelectProtocolDay}
+      />
+
       <ProteinCalculatorModal
         isOpen={isCalculatorOpen}
         onClose={() => setIsCalculatorOpen(false)}
+        userName={userName}
       />
 
-      {/* Certificate Modal */}
       <CertificateModal
         isOpen={isCertificateOpen}
-        userEmail={userEmail}
-        userName={userName}
-        downloadedCount={downloadedItems.length}
-        totalMaterials={materials.length}
         onClose={() => setIsCertificateOpen(false)}
+        userName={userName}
+        userEmail={userEmail}
+        completedCount={downloadedItems.length}
+        totalCount={materials.length}
       />
 
-      {/* Producer Admin & Email Dispatch Link Generator Panel */}
       <AdminPanel
         isOpen={isAdminOpen}
         onClose={() => setIsAdminOpen(false)}
         materials={materials}
         clients={clients}
-        logs={logs}
         settings={settings}
-        appUrl={typeof window !== 'undefined' ? window.location.origin : 'https://metodomanjaro.com'}
+        logs={logs}
         onSaveMaterials={handleSaveMaterials}
         onSaveClients={handleSaveClients}
         onSaveSettings={handleSaveSettings}
-        onTestLink={handleTestLink}
+        onTestLink={(email, name) => {
+          setUserEmail(email);
+          if (name) setUserName(name);
+          setIsAdminOpen(false);
+        }}
+        onOpenEmailTemplates={() => setIsEmailTemplatesOpen(true)}
       />
 
-      {/* Email Identification / Login Modal */}
       <LoginModal
         isOpen={isLoginOpen}
         onClose={() => setIsLoginOpen(false)}
         onLogin={handleLogin}
       />
 
-      {/* Ready-to-use Email & WhatsApp Templates Modal */}
       <EmailTemplatesModal
         isOpen={isEmailTemplatesOpen}
         onClose={() => setIsEmailTemplatesOpen(false)}
-        appUrl={typeof window !== 'undefined' ? window.location.origin : 'https://metodomanjaro.com'}
+        settings={settings}
       />
 
     </div>
